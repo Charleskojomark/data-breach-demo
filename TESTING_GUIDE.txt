@@ -1,0 +1,310 @@
+================================================================================
+                    TESTING GUIDE FOR MOBILE FIXES
+        DATA BREACH MONITORING AND NOTIFICATION SYSTEM
+================================================================================
+
+HOW TO TEST THE MOBILE MENU FIXES
+----------------------------------
+
+OPTION 1: Using Browser DevTools (Recommended)
+-----------------------------------------------
+1. Open the application in your browser
+2. Press F12 to open Developer Tools
+3. Click the "Toggle device toolbar" icon (or press Ctrl+Shift+M)
+4. Select a mobile device (e.g., iPhone 12, Samsung Galaxy S20)
+5. The screen should now show mobile view with hamburger menu
+
+OPTION 2: Resize Browser Window
+--------------------------------
+1. Open the application in your browser
+2. Resize the browser window to be narrow (less than 768px wide)
+3. The hamburger menu should appear automatically
+
+OPTION 3: Use Actual Mobile Device
+-----------------------------------
+1. Open the application on your phone or tablet
+2. Navigate to the dashboard pages
+3. Test the menu functionality
+
+================================================================================
+                    WHAT TO TEST
+================================================================================
+
+TEST 1: Opening the Menu
+-------------------------
+Steps:
+1. Look for the hamburger icon (☰) in the top-left corner
+2. Click/tap the hamburger icon
+
+Expected Result:
+✓ Sidebar slides in from the left
+✓ Dark overlay appears over the content
+✓ Sidebar is fully visible with all menu items
+✓ Animation is smooth (0.3 seconds)
+
+TEST 2: Closing Menu by Clicking Menu Item
+-------------------------------------------
+Steps:
+1. Open the menu (hamburger icon)
+2. Click any menu item (e.g., "Network Users")
+
+Expected Result:
+✓ Menu item becomes active (highlighted)
+✓ Sidebar slides out to the left
+✓ Dark overlay fades away
+✓ Content changes to selected section
+✓ All happens smoothly
+
+TEST 3: Closing Menu by Clicking Overlay
+-----------------------------------------
+Steps:
+1. Open the menu (hamburger icon)
+2. Click on the dark overlay area (NOT the sidebar itself)
+
+Expected Result:
+✓ Sidebar slides out to the left
+✓ Dark overlay fades away
+✓ Content remains unchanged
+✓ Smooth transition
+
+TEST 4: Closing Menu by Clicking Outside
+-----------------------------------------
+Steps:
+1. Open the menu (hamburger icon)
+2. Click anywhere on the main content area
+
+Expected Result:
+✓ Sidebar slides out to the left
+✓ Dark overlay fades away
+✓ Content remains unchanged
+
+TEST 5: Closing Menu by Clicking Hamburger Again
+-------------------------------------------------
+Steps:
+1. Open the menu (hamburger icon)
+2. Click the hamburger icon again
+
+Expected Result:
+✓ Sidebar slides out to the left
+✓ Dark overlay fades away
+✓ Menu toggles closed
+
+TEST 6: Desktop View (No Hamburger)
+------------------------------------
+Steps:
+1. Resize browser to desktop width (> 768px)
+2. Look at the sidebar
+
+Expected Result:
+✓ Sidebar is always visible (no sliding)
+✓ No hamburger menu icon
+✓ No overlay
+✓ Clicking menu items just changes content
+✓ Standard desktop navigation
+
+TEST 7: Switching Between Mobile and Desktop
+---------------------------------------------
+Steps:
+1. Start in mobile view (< 768px)
+2. Open the menu
+3. Resize to desktop view (> 768px)
+4. Resize back to mobile view
+
+Expected Result:
+✓ Menu behavior adapts to screen size
+✓ No visual glitches
+✓ Smooth transitions
+
+TEST 8: Multiple Menu Interactions
+-----------------------------------
+Steps:
+1. Open menu
+2. Close by clicking overlay
+3. Open menu again
+4. Close by clicking menu item
+5. Open menu again
+6. Close by clicking outside
+7. Open menu again
+8. Close by clicking hamburger
+
+Expected Result:
+✓ All methods work consistently
+✓ No stuck states
+✓ No console errors
+✓ Smooth performance
+
+================================================================================
+                    VISUAL INDICATORS
+================================================================================
+
+When Menu is CLOSED (Mobile):
+------------------------------
+• Hamburger icon (☰) visible in top-left
+• Sidebar hidden off-screen (left)
+• No overlay visible
+• Full content area visible
+
+When Menu is OPEN (Mobile):
+----------------------------
+• Hamburger icon (☰) still visible
+• Sidebar visible from left edge
+• Dark semi-transparent overlay covering content
+• Content slightly dimmed behind overlay
+• Sidebar has shadow for depth
+
+Desktop View (Always):
+----------------------
+• No hamburger icon
+• Sidebar always visible on left
+• No overlay
+• Content area adjusted for sidebar width
+
+================================================================================
+                    COMMON ISSUES TO CHECK
+================================================================================
+
+Issue 1: Menu Doesn't Close
+----------------------------
+Check:
+✓ Are you clicking the sidebar itself? (This shouldn't close it)
+✓ Try clicking the dark overlay area
+✓ Try clicking a menu item
+✓ Check browser console for errors (F12)
+
+Issue 2: Overlay Not Visible
+-----------------------------
+Check:
+✓ Are you in mobile view? (< 768px width)
+✓ Refresh the page
+✓ Clear browser cache (Ctrl+Shift+Delete)
+
+Issue 3: Sidebar Stuck Open
+----------------------------
+Solution:
+✓ Refresh the page
+✓ Check browser console for JavaScript errors
+✓ Try clicking overlay or outside area
+
+Issue 4: No Hamburger Icon
+---------------------------
+Check:
+✓ Is browser width < 768px?
+✓ Zoom level at 100%?
+✓ Try refreshing page
+
+================================================================================
+                    BROWSER TESTING
+================================================================================
+
+Test on Multiple Browsers:
+---------------------------
+✓ Chrome (Desktop & Mobile)
+✓ Firefox (Desktop & Mobile)
+✓ Safari (Desktop & Mobile)
+✓ Edge (Desktop)
+
+Test on Multiple Devices:
+--------------------------
+✓ iPhone (various models)
+✓ Android phones
+✓ iPad / Tablets
+✓ Desktop computers
+
+================================================================================
+                    PERFORMANCE CHECKS
+================================================================================
+
+✓ Smooth animations (no lag)
+✓ Quick response to clicks/taps
+✓ No memory leaks (test by opening/closing many times)
+✓ No console errors
+✓ Overlay fades smoothly
+✓ Sidebar slides smoothly
+
+================================================================================
+                    ACCESSIBILITY CHECKS
+================================================================================
+
+✓ Touch targets large enough (44x44px minimum)
+✓ Clear visual feedback on interactions
+✓ Keyboard navigation works (Tab key)
+✓ Screen reader compatible
+✓ Color contrast sufficient
+
+================================================================================
+                    SUCCESS CRITERIA
+================================================================================
+
+The mobile menu is working correctly if:
+
+✓ Hamburger menu appears on screens < 768px
+✓ Clicking hamburger opens sidebar with overlay
+✓ Clicking menu item closes sidebar and changes content
+✓ Clicking overlay closes sidebar
+✓ Clicking outside sidebar closes it
+✓ Clicking hamburger again closes sidebar
+✓ All transitions are smooth
+✓ No console errors
+✓ Works on both admin and user dashboards
+✓ Desktop view shows sidebar without hamburger
+
+If ALL criteria are met: ✓ PASS
+If ANY criteria fails: ✗ FAIL (check MOBILE_FIXES.txt)
+
+================================================================================
+                    QUICK TEST CHECKLIST
+================================================================================
+
+Admin Dashboard:
+[ ] Open menu with hamburger
+[ ] Close by clicking menu item
+[ ] Close by clicking overlay
+[ ] Close by clicking outside
+[ ] Close by clicking hamburger
+
+User Dashboard:
+[ ] Open menu with hamburger
+[ ] Close by clicking menu item
+[ ] Close by clicking overlay
+[ ] Close by clicking outside
+[ ] Close by clicking hamburger
+
+Desktop View:
+[ ] Sidebar always visible
+[ ] No hamburger menu
+[ ] Menu items work normally
+
+Mobile View:
+[ ] Hamburger visible
+[ ] Sidebar slides in/out
+[ ] Overlay appears/disappears
+[ ] Smooth animations
+
+Cross-Browser:
+[ ] Chrome works
+[ ] Firefox works
+[ ] Safari works
+[ ] Edge works
+
+================================================================================
+                    NEED HELP?
+================================================================================
+
+If something isn't working:
+
+1. Check MOBILE_FIXES.txt for technical details
+2. Clear browser cache and refresh
+3. Check browser console (F12) for errors
+4. Verify screen width is < 768px for mobile view
+5. Try a different browser
+6. Check that JavaScript is enabled
+
+For detailed implementation, see:
+• css/styles.css (lines 1007-1073)
+• js/app.js (setupNavigation and setupEventListeners functions)
+• admin-dashboard.html (overlay element)
+• user-dashboard.html (overlay element and inline script)
+
+================================================================================
+                    TESTING COMPLETE!
+================================================================================

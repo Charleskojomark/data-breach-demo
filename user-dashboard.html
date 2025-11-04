@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - SecureWatch</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-icon">🛡️</span>
+                <span class="logo-text">SecureWatch</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="profile">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-text">My Profile</span>
+                </a>
+                <a href="#" class="nav-item" data-page="activity">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">My Activity</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn btn-secondary btn-block">
+                    <span class="nav-icon">🚪</span>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <h1 class="page-title" id="pageTitle">Welcome</h1>
+                <div class="user-info">
+                    <span class="user-name" id="userName">User</span>
+                    <span class="user-role" id="userRole">Employee</span>
+                </div>
+            </header>
+
+            <div id="alertBanner" class="alert-banner" style="display: none;">
+                <span class="alert-icon">⚠️</span>
+                <span class="alert-text" id="alertText"></span>
+                <button class="alert-close" id="closeAlert">×</button>
+            </div>
+
+            <div class="content-container">
+                <section id="dashboardSection" class="content-section active">
+                    <div class="welcome-card">
+                        <h2>Welcome, <span id="welcomeName"></span>!</h2>
+                        <p>Your account is secure and active.</p>
+                    </div>
+
+                    <div class="profile-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Profile Information</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="profile-info">
+                                    <div class="info-row">
+                                        <span class="info-label">Name:</span>
+                                        <span class="info-value" id="profileName"></span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Email:</span>
+                                        <span class="info-value" id="profileEmail"></span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Phone:</span>
+                                        <span class="info-value" id="profilePhone"></span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Network ID:</span>
+                                        <span class="info-value" id="profileNetworkId"></span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Registered:</span>
+                                        <span class="info-value" id="profileRegistered"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Recent Login History</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="recentLogins" class="activity-feed"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="profileSection" class="content-section">
+                    <div class="section-header">
+                        <h2>My Profile</h2>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <form id="profileForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="editName">Full Name</label>
+                                        <input type="text" id="editName" disabled>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="editEmail">Email</label>
+                                        <input type="email" id="editEmail" disabled>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="editPhone">Phone</label>
+                                        <input type="tel" id="editPhone">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="editNetworkId">Network ID</label>
+                                        <input type="text" id="editNetworkId" disabled>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editAddress">Address</label>
+                                    <textarea id="editAddress" rows="2"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Update Profile</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="card-header">
+                            <h3>Change Password</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="passwordForm">
+                                <div class="form-group">
+                                    <label for="currentPassword">Current Password</label>
+                                    <input type="password" id="currentPassword" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="newPassword">New Password</label>
+                                    <input type="password" id="newPassword" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirmPassword">Confirm New Password</label>
+                                    <input type="password" id="confirmPassword" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Change Password</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="activitySection" class="content-section">
+                    <div class="section-header">
+                        <h2>My Activity Log</h2>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table" id="activityTable">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Event</th>
+                                    <th>IP Address</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activityTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Check authentication
+        checkSession('user');
+
+        const currentUser = getCurrentSession();
+        if (!currentUser) {
+            window.location.href = 'user-login.html';
+        }
+
+        // Initialize page
+        document.getElementById('userName').textContent = currentUser.name;
+        document.getElementById('userRole').textContent = currentUser.userRole;
+        document.getElementById('welcomeName').textContent = currentUser.name;
+
+        // Navigation
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('.content-section');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = item.dataset.page;
+                
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+                
+                sections.forEach(section => section.classList.remove('active'));
+                document.getElementById(page + 'Section').classList.add('active');
+                
+                // Close mobile menu when item is selected
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.remove('active');
+                    sidebarOverlay.classList.remove('active');
+                }
+                
+                if (page === 'dashboard') {
+                    document.getElementById('pageTitle').textContent = 'Welcome';
+                    loadDashboard();
+                } else if (page === 'profile') {
+                    document.getElementById('pageTitle').textContent = 'My Profile';
+                    loadProfile();
+                } else if (page === 'activity') {
+                    document.getElementById('pageTitle').textContent = 'My Activity';
+                    loadActivity();
+                }
+            });
+        });
+
+        // Load dashboard
+        function loadDashboard() {
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('profileEmail').textContent = currentUser.email;
+            document.getElementById('profilePhone').textContent = currentUser.phone || 'N/A';
+            document.getElementById('profileNetworkId').textContent = currentUser.networkId;
+            document.getElementById('profileRegistered').textContent = formatDateTime(currentUser.dateRegistered, currentUser.timeRegistered);
+
+            const logs = getLoginLogs().filter(log => log.networkId === currentUser.networkId && log.success).slice(0, 5);
+            const recentLoginsDiv = document.getElementById('recentLogins');
+            recentLoginsDiv.innerHTML = logs.length > 0 ? logs.map(log => `
+                <div class="activity-item">
+                    <span class="activity-time">${formatTimestamp(log.timestamp)}</span>
+                    <span class="activity-desc">Successful login from ${log.ipAddress}</span>
+                </div>
+            `).join('') : '<p class="text-muted">No recent activity</p>';
+        }
+
+        // Load profile
+        function loadProfile() {
+            document.getElementById('editName').value = currentUser.name;
+            document.getElementById('editEmail').value = currentUser.email;
+            document.getElementById('editPhone').value = currentUser.phone || '';
+            document.getElementById('editAddress').value = currentUser.address || '';
+            document.getElementById('editNetworkId').value = currentUser.networkId;
+        }
+
+        // Load activity
+        function loadActivity() {
+            const logs = getLoginLogs().filter(log => log.networkId === currentUser.networkId);
+            const tbody = document.getElementById('activityTableBody');
+            tbody.innerHTML = logs.map(log => `
+                <tr>
+                    <td>${formatTimestamp(log.timestamp)}</td>
+                    <td>${log.alertMessage}</td>
+                    <td>${log.ipAddress}</td>
+                    <td><span class="badge badge-${log.success ? 'success' : 'danger'}">${log.success ? 'Success' : 'Failed'}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        // Profile form submission
+        document.getElementById('profileForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const phone = document.getElementById('editPhone').value;
+            const address = document.getElementById('editAddress').value;
+            
+            const users = getUsers();
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex].phone = phone;
+                users[userIndex].address = address;
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                currentUser.phone = phone;
+                currentUser.address = address;
+                setCurrentSession(currentUser);
+                
+                showToast('Profile updated successfully', 'success');
+            }
+        });
+
+        // Password form submission
+        document.getElementById('passwordForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (currentPassword !== currentUser.password) {
+                showToast('Current password is incorrect', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showToast('New passwords do not match', 'error');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                showToast('Password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            const users = getUsers();
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex].password = newPassword;
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                currentUser.password = newPassword;
+                setCurrentSession(currentUser);
+                
+                document.getElementById('passwordForm').reset();
+                showToast('Password changed successfully', 'success');
+            }
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            if (confirm('Are you sure you want to logout?')) {
+                logout();
+                window.location.href = 'user-login.html';
+            }
+        });
+
+        // Menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isActive = sidebar.classList.toggle('active');
+            
+            // Toggle overlay on mobile
+            if (window.innerWidth <= 768) {
+                if (isActive) {
+                    sidebarOverlay.classList.add('active');
+                } else {
+                    sidebarOverlay.classList.remove('active');
+                }
+            }
+        });
+        
+        // Close sidebar when clicking overlay
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            sidebarOverlay.classList.remove('active');
+        });
+        
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', (e) => {
+            // Only on mobile screens
+            if (window.innerWidth <= 768) {
+                // Check if click is outside sidebar and not on menu toggle
+                if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+                    sidebar.classList.remove('active');
+                    sidebarOverlay.classList.remove('active');
+                }
+            }
+        });
+        
+        // Prevent sidebar clicks from closing it
+        sidebar.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+
+        // Close alert
+        document.getElementById('closeAlert').addEventListener('click', () => {
+            document.getElementById('alertBanner').style.display = 'none';
+        });
+
+        // Initial load
+        loadDashboard();
+    </script>
+</body>
+</html>

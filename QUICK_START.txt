@@ -1,0 +1,159 @@
+================================================================================
+                        QUICK START GUIDE
+        DATA BREACH MONITORING AND NOTIFICATION SYSTEM
+================================================================================
+
+HOW TO RUN THE APPLICATION
+---------------------------
+
+METHOD 1: Direct File Opening (Simplest)
+-----------------------------------------
+1. Navigate to: c:\Users\Kojo\Documents\DATA BREACH
+2. Double-click on "index.html"
+3. The application will open in your default browser
+4. Click "Admin Login" or "User Login" to get started
+
+METHOD 2: Using a Local Web Server (Recommended)
+-------------------------------------------------
+Option A - Python (if installed):
+   1. Open Command Prompt or PowerShell
+   2. Navigate to: cd "c:\Users\Kojo\Documents\DATA BREACH"
+   3. Run: python -m http.server 8080
+   4. Open browser and go to: http://localhost:8080
+
+Option B - Node.js (if installed):
+   1. Open Command Prompt or PowerShell
+   2. Navigate to: cd "c:\Users\Kojo\Documents\DATA BREACH"
+   3. Run: npx http-server -p 8080
+   4. Open browser and go to: http://localhost:8080
+
+Option C - VS Code Live Server:
+   1. Open the folder in VS Code
+   2. Install "Live Server" extension
+   3. Right-click on index.html
+   4. Select "Open with Live Server"
+
+DEMO CREDENTIALS
+----------------
+ADMIN:
+  Email: admin@system.com
+  Password: admin123
+
+USERS (any of these):
+  Email: john.okafor@company.com
+  Password: user123
+
+  Email: ada.nwosu@company.com
+  Password: user123
+
+TESTING FEATURES
+----------------
+
+1. TEST NORMAL LOGIN:
+   ✓ Use any demo credentials above
+   ✓ Login successfully
+   ✓ Explore the dashboard
+
+2. TEST BRUTE FORCE DETECTION:
+   ✓ Go to User Login
+   ✓ Enter: john.okafor@company.com
+   ✓ Enter WRONG password 3 times
+   ✓ Account will be LOCKED
+   ✓ Login as admin to see the critical alert
+   ✓ Go to "Network Users" and click "Unlock" button
+
+3. TEST ADMIN FEATURES:
+   ✓ Login as admin
+   ✓ View Dashboard statistics
+   ✓ Add a new user (Network Users section)
+   ✓ View Network Traffic
+   ✓ Check Security Breaches
+   ✓ Export traffic report
+
+4. TEST USER FEATURES:
+   ✓ Login as regular user
+   ✓ View your profile
+   ✓ Change your password
+   ✓ View your activity log
+
+NAVIGATION
+----------
+ADMIN DASHBOARD:
+  📊 Dashboard - Overview and statistics
+  👥 Network Users - Manage users
+  🌐 Network Traffic - View all login attempts
+  ⚠️ Security Breaches - View security alerts
+  📋 Security Logs - Comprehensive system logs
+
+USER DASHBOARD:
+  📊 Dashboard - Personal overview
+  👤 My Profile - Edit profile and change password
+  📋 My Activity - View your login history
+
+KEY FEATURES TO EXPLORE
+------------------------
+✓ Real-time security monitoring
+✓ Automatic breach detection
+✓ User account management
+✓ Search and filter functionality
+✓ Export reports
+✓ Responsive design (try on mobile)
+✓ Alert notifications
+✓ Account locking/unlocking
+
+TROUBLESHOOTING
+---------------
+Issue: "Page not loading properly"
+Fix: Clear browser cache (Ctrl+Shift+Delete) and refresh
+
+Issue: "Data not showing"
+Fix: Open Developer Tools (F12), go to Console tab, check for errors
+
+Issue: "Want to reset everything"
+Fix: Open Developer Tools (F12) → Application → Local Storage → 
+     Select your site → Click "Clear All" → Refresh page
+
+BROWSER REQUIREMENTS
+--------------------
+✓ Google Chrome (recommended)
+✓ Mozilla Firefox
+✓ Microsoft Edge
+✓ Safari
+✓ Opera
+
+Ensure JavaScript is enabled!
+
+SYSTEM HIGHLIGHTS
+-----------------
+✓ 100% Frontend - No server required
+✓ LocalStorage database
+✓ Pre-loaded with sample data
+✓ 7 demo users + 1 admin
+✓ Historical login data
+✓ Security alerts
+✓ Fully responsive design
+
+SECURITY RULES
+--------------
+Rule 1001: Failed Login / Brute Force Attack
+Rule 1002: Successful Authentication
+Rule 1003: Multiple Location Access
+Rule 1004: Unusual Time Access (12 AM - 5 AM)
+Rule 1005: High Volume Login Attempts
+
+NEXT STEPS
+----------
+1. Open index.html in your browser
+2. Explore the landing page
+3. Try both admin and user logins
+4. Test the breach detection by failing login 3 times
+5. Explore all dashboard features
+6. Add new users as admin
+7. View reports and logs
+8. Export data
+
+For detailed documentation, see README.txt
+
+================================================================================
+                    ENJOY EXPLORING THE SYSTEM!
+================================================================================

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login - SecureWatch</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-container">
+            <div class="login-header">
+                <a href="index.html" class="back-link">← Back to Home</a>
+                <div class="login-logo">
+                    <span class="logo-icon">🛡️</span>
+                    <h1>SecureWatch</h1>
+                </div>
+                <h2>User Login</h2>
+                <p class="login-subtitle">Access your personal dashboard</p>
+            </div>
+
+            <div id="alertMessage" class="alert-message" style="display: none;"></div>
+
+            <form id="userLoginForm" class="login-form">
+                <div class="form-group">
+                    <label for="userEmail">Email or Username</label>
+                    <input type="text" id="userEmail" name="email" required 
+                           placeholder="Enter your email or username" autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="userPassword">Password</label>
+                    <input type="password" id="userPassword" name="password" required 
+                           placeholder="Enter your password" autocomplete="current-password">
+                </div>
+
+                <div class="form-group-checkbox">
+                    <input type="checkbox" id="rememberMe" name="rememberMe">
+                    <label for="rememberMe">Remember me</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    Login
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>Administrator? <a href="admin-login.html">Admin Login</a></p>
+                <p class="demo-credentials">
+                    <strong>Demo User Credentials:</strong><br>
+                    Email: john.okafor@company.com<br>
+                    Password: user123
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Initialize data on first load
+        initializeData();
+
+        // Handle user login form submission
+        document.getElementById('userLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('userEmail').value;
+            const password = document.getElementById('userPassword').value;
+            
+            const result = login(email, password, 'user');
+            
+            if (result.success) {
+                window.location.href = 'user-dashboard.html';
+            } else {
+                showAlert(result.message, 'error');
+            }
+        });
+
+        function showAlert(message, type) {
+            const alertDiv = document.getElementById('alertMessage');
+            alertDiv.textContent = message;
+            alertDiv.className = 'alert-message alert-' + type;
+            alertDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
